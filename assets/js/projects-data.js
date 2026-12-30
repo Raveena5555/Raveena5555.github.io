@@ -16,6 +16,8 @@ window.SELF_PROJECTS = [
     summary: "Multi-agent application that analyzes production incidents, summarizes root causes and generates Jira-style reports from natural-language questions.",
     tech: ["Python", "FastAPI", "OpenAI GPT-4o", "Chroma", "SQLAlchemy", "React", "Vite", "Docker"],
     overview: "A proof of concept in which specialized agents work together on incident data. A React interface sends a question to a FastAPI backend, which plans the work, fetches matching tickets, searches runbooks and writes an analysis and report.",
+    problem: "Reviewing production incidents means finding the relevant tickets, checking runbooks and post-mortems, working out root causes and writing a report.",
+    solution: "A Planner Agent turns the question into a list of agents to run and ticket filters. The Jira, Knowledge, Analytics and Reporting agents then carry out their parts, and the results are shown together in the UI.",
     features: [
       "Natural-language questions converted into filters for time range, severity, service and status",
       "Semantic search over runbooks and post-mortems, with keyword search as a fallback",
@@ -47,6 +49,8 @@ window.SELF_PROJECTS = [
     summary: "RAG application that extracts structured information from resumes and produces a ranked, explained shortlist for a job description.",
     tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Sentence Transformers", "Anthropic Claude (optional)", "SQLAlchemy", "JWT"],
     overview: "HR users upload PDF or DOCX resumes, then paste a job description to get candidates ranked against it. Each user sees only their own data.",
+    problem: "Comparing many resumes with a job description by hand is slow, and the reason for a ranking is often unclear.",
+    solution: "Resumes are parsed, split into chunks and embedded locally. The job description is matched against those chunks, and each candidate is scored and given a short explanation.",
     features: [
       "Extraction of contact details, experience, skills, projects and education",
       "Hybrid score: 50% semantic similarity, 35% skill overlap, 15% experience fit",
@@ -81,6 +85,8 @@ window.SELF_PROJECTS = [
     summary: "Ticketing system with AI triage, ticket summaries and reply suggestions, with separate roles for customers, agents and admins.",
     tech: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "OpenAI-compatible LLM API", "React", "Docker", "pytest"],
     overview: "Customers raise support tickets, the system classifies them, agents work on them and admins view analytics.",
+    problem: "Incoming support tickets have to be categorized, prioritized and answered, which takes manual effort.",
+    solution: "A background task assigns category, priority and sentiment to each new ticket. Agents can request a summary or a suggested reply. Without an API key, rule-based logic is used instead.",
     features: [
       "JWT authentication with customer, agent and admin roles",
       "Ticket comments, internal notes, assignment, history and file attachments",
@@ -111,6 +117,8 @@ window.SELF_PROJECTS = [
     summary: "Demo banking assistant where customers chat by text or voice and get answers based on their sample account record.",
     tech: ["Python", "Streamlit", "OpenAI GPT-4o mini", "Google Speech Recognition", "pandas"],
     overview: "A Streamlit application with a sample customer login, an account sidebar and an AI chat that accepts typed or spoken questions. It runs on made-up customer records.",
+    problem: "Banking customers need quick answers about their accounts and cards, and some requests have to be passed to a human agent.",
+    solution: "The signed-in customer's record is added to the model's system prompt. Voice is transcribed to editable text, and replies that need a person open an escalation panel with a handoff summary.",
     features: [
       "Sample customer login with balance, cards and recent transactions",
       "Voice recording with review and editing of the transcription before sending",
@@ -139,6 +147,8 @@ window.SELF_PROJECTS = [
     summary: "RAG chatbot that reads a web page you provide and answers questions using its content.",
     tech: ["Python", "FastAPI", "Streamlit", "LangChain", "Groq (Llama 3.1 8B)", "Chroma", "Sentence Transformers", "SQLite", "JWT"],
     overview: "A FastAPI backend with a Streamlit frontend. The user enters a URL, the page is indexed in a local vector database, and questions are answered from that content.",
+    problem: "Finding a specific answer in a long web page means reading through all of it.",
+    solution: "The page is scraped, split into chunks and embedded. For each question, matching chunks are retrieved, reranked and passed to the model, which is instructed to answer only from them.",
     features: [
       "Web page ingestion from a URL",
       "Vector retrieval followed by cross-encoder reranking",
@@ -169,6 +179,8 @@ window.SELF_PROJECTS = [
     summary: "Question-answering chatbot where a LangGraph ReAct agent chooses which of five domain knowledge bases to search.",
     tech: ["Python", "LangGraph", "LangChain", "Groq (Llama 3.3 70B)", "Chroma", "Sentence Transformers", "Streamlit"],
     overview: "A Streamlit chat app covering sports, medicine, IT, army and electronics, each with its own vector database.",
+    problem: "Questions from different subject areas need to be searched against the right source of information.",
+    solution: "Each domain is exposed to the agent as a tool with a description. The agent picks the matching tool, reads the retrieved chunks and writes the answer.",
     features: [
       "Tool selection by a ReAct agent",
       "Separate vector database for each of the five domains",
@@ -198,6 +210,8 @@ window.SELF_PROJECTS = [
     summary: "Proof-of-concept web app that turns a clinician's short intake into a prioritized care plan with matched local services.",
     tech: ["Python (standard library)", "PostgreSQL", "SQL / PL/pgSQL", "JSON rules", "HTML", "CSS", "JavaScript"],
     overview: "A clinician enters a few details and the application returns one care plan across disciplines. It is a proof of concept with draft rules that are not signed off for real patients.",
+    problem: "Care for MND/ALS spans many disciplines and services, which have to be matched to each patient's needs and location.",
+    solution: "Deterministic rules decide what is needed and how urgent it is, and database functions match services by location. No language model is used for recommendations.",
     features: [
       "Urgent, early and routine priority tiers",
       "A rule ID behind every recommendation",

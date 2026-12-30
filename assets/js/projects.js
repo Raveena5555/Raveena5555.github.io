@@ -98,6 +98,8 @@
     const note = project.architectureNote && el("p", "note", project.architectureNote);
     inner.append(
       ...section("Project Overview", project.overview && el("p", "", project.overview)),
+      ...section("Problem Statement", project.problem && el("p", "", project.problem)),
+      ...section("Solution", project.solution && el("p", "", project.solution)),
       ...section("Key Features", project.features && listOf("bullets", project.features)),
       ...section("Architecture Diagram", project.architecture && [diagram(project), note].filter(Boolean)),
       ...section("Technology Stack", listOf("tags", project.tech)),
