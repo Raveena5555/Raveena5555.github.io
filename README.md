@@ -71,7 +71,7 @@ GitHub Pages is free for public repositories.
 - Each menu link scrolls to its section.
 - **Download Resume** downloads the PDF.
 - The email link opens your mail app.
-- GitHub and LinkedIn links open the right profiles.
+- GitHub and LinkedIn links open the right profile.
 - The mobile menu opens and closes on a phone.
 
 ## Update later
