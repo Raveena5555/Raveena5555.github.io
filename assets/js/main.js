@@ -13,10 +13,6 @@
     document.querySelectorAll(".js-resume").forEach((link) => (link.href = config.resume));
   }
 
-  if (config.showPhone === false) {
-    document.getElementById("phone-item").hidden = true;
-  }
-
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // Light / dark theme. The choice is remembered in this browser.

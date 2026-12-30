@@ -9,7 +9,7 @@ A single-page portfolio built with plain HTML, CSS and JavaScript. No build step
 ├── index.html                  # All page content
 ├── assets/
 │   ├── css/styles.css          # Design and responsive layout
-│   ├── js/config.js            # GitHub, LinkedIn, resume path, phone visibility
+│   ├── js/config.js            # GitHub, LinkedIn, resume path
 │   ├── js/main.js              # Menu, links, active navigation
 │   ├── js/projects-data.js     # Self Projects content
 │   ├── js/projects.js          # Builds the project cards
@@ -95,7 +95,7 @@ A link stays hidden while its value is empty.
 Edit `assets/js/projects-data.js`: copy one project block, change the values and give it a unique `id`. Cards are not fetched from GitHub automatically, so update this file when a repository changes.
 
 - **Private repositories:** a project with `private: true` shows "Private repository" instead of a link. Delete that line after making the repository public.
-- **Order:** **Edit Order → Save Order** stores the order in that browser only. Visitors see the order of the list in `projects-data.js`, so move the blocks there to change it for everyone.
+- **Order:** projects appear in the order of the list in `projects-data.js`, so move the blocks there to change it.
 
 ### Colours
 The six palette colours are variables at the top of `assets/css/styles.css`.
